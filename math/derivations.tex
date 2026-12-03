@@ -1,0 +1,228 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath, amssymb, amsthm, graphicx, hyperref}
+\usepackage[margin=1in]{geometry}
+\theoremstyle{definition}\newtheorem{definition}{Definition}
+\title{Derivations for ``Photonic Quantum Hall Effect''\\ \large ECE 240A, background section}
+\author{Bill Murray}
+\date{December 2026}
+\begin{document}
+\maketitle
+\noindent These are the derivations behind the background section of the
+paper on Bahari \emph{et al.}, Nat.\ Phys.\ 17, 700 (2021).
+
+\section{Key results used in the paper}
+SSH bulk Hamiltonian (Asb\'oth \emph{et al.}, Eq.~1.14):
+\begin{equation}
+  H(k) = \begin{pmatrix} 0 & v + w e^{-ika} \\ v + w e^{ika} & 0 \end{pmatrix}.
+  \label{eq:ssh-Hk}
+\end{equation}
+Chern number as the mapping degree of $\hat{\mathbf d}:\mathbb{T}^2\to S^2$:
+\begin{equation}
+  D = \frac{1}{4\pi}\int_{-\pi}^{\pi}\!\!\int_{-\pi}^{\pi}
+      \hat{\mathbf{d}}\cdot\left(
+      \frac{\partial\hat{\mathbf{d}}}{\partial k_x}\times
+      \frac{\partial\hat{\mathbf{d}}}{\partial k_y}\right) dk_x\,dk_y .
+  \label{eq:degree}
+\end{equation}
+\begin{definition}[Path homotopy, Munkres, \emph{Topology}, 2nd ed., \S51]
+Two paths $f,g:[0,1]\to X$ with the same initial point $x_0$ and final point
+$x_1$ are \emph{path homotopic} if there is a continuous
+$F:[0,1]\times[0,1]\to X$ with $F(s,0)=f(s)$, $F(s,1)=g(s)$, $F(0,t)=x_0$
+and $F(1,t)=x_1$ for all $s,t\in[0,1]$.
+\end{definition}
+
+\section{Diagonalizing the Hall resistivity}
+\label{app:rho}
+On a plateau $\rho_{xx}=0$ and $\rho_{xy}=h/(ie^{2})$, so
+\begin{equation}
+  \boldsymbol{\rho}=\begin{pmatrix}0&\rho_{xy}\\-\rho_{xy}&0\end{pmatrix},
+  \quad
+  \lambda_{\pm}=\pm i\rho_{xy},
+\end{equation}
+with eigenvectors
+\begin{equation}
+  \mathbf{e}_{\pm}=\tfrac{1}{\sqrt2}\begin{pmatrix}1\\ \pm i\end{pmatrix}.
+\end{equation}
+
+\section{SSH model}
+\label{app:ssh}
+We define the Hamiltonian to be
+\begin{multline}
+  \hat H = v\sum_{m}\Big(|m,B\rangle\langle m,A| + \text{h.c.}\Big) \\
+         + w\sum_{m}\Big(|m+1,A\rangle\langle m,B| + \text{h.c.}\Big),
+\end{multline}
+where $|m,A\rangle$, $|m,B\rangle$ put the particle on site $A$ or $B$ of
+cell $m$, $v$ is the intracell hopping, $w$ the intercell hopping, and h.c.\
+the hop back. With the Bloch ansatz ($a$ = lattice constant)
+\begin{equation}
+  |\Psi(k)\rangle = \frac{1}{\sqrt N}\sum_{m} e^{ikma}
+  \big(\alpha_k|m,A\rangle + \beta_k|m,B\rangle\big),
+\end{equation}
+$\hat H|\Psi\rangle=E|\Psi\rangle$ becomes an eigenvalue matrix; for $N=4$
+periodic cells,
+\begin{equation}
+\resizebox{0.92\linewidth}{!}{$
+\begin{pmatrix}
+0&v&0&0&0&0&0&w\\
+v&0&w&0&0&0&0&0\\
+0&w&0&v&0&0&0&0\\
+0&0&v&0&w&0&0&0\\
+0&0&0&w&0&v&0&0\\
+0&0&0&0&v&0&w&0\\
+0&0&0&0&0&w&0&v\\
+w&0&0&0&0&0&v&0
+\end{pmatrix}
+\begin{pmatrix}
+\alpha_k e^{ika}\\ \beta_k e^{ika}\\ \alpha_k e^{2ika}\\ \beta_k e^{2ika}\\
+\alpha_k e^{3ika}\\ \beta_k e^{3ika}\\ \alpha_k e^{4ika}\\ \beta_k e^{4ika}
+\end{pmatrix}
+= E(k)
+\begin{pmatrix}
+\alpha_k e^{ika}\\ \beta_k e^{ika}\\ \alpha_k e^{2ika}\\ \beta_k e^{2ika}\\
+\alpha_k e^{3ika}\\ \beta_k e^{3ika}\\ \alpha_k e^{4ika}\\ \beta_k e^{4ika}
+\end{pmatrix}$}.
+\end{equation}
+Every pair of rows gives the same two equations,
+\begin{align}
+  E\alpha_k &= \left(v + w e^{-ika}\right)\beta_k, \\
+  E\beta_k  &= \left(v + w e^{ika}\right)\alpha_k ,
+\end{align}
+which is $H(k)$ of Eq.~(\ref{eq:ssh-Hk}) (Ref.~[1], Eq.~1.14).
+Since $H(k)^{2}=|v+we^{-ika}|^{2}\mathbb{1}$, the dispersion is
+(Ref.~[1], Eq.~1.15)
+\begin{equation}
+  E_{\pm}(k) = \pm\sqrt{v^{2}+w^{2}+2vw\cos(ka)},
+\end{equation}
+with gap $2|v-w|$. Expanding the exponential,
+\begin{equation}
+  q(k) = \underbrace{v + w\cos(ka)}_{d_x(k)} + i\,\underbrace{w\sin(ka)}_{d_y(k)},
+\end{equation}
+so $H(k)=d_x\sigma_x+d_y\sigma_y$ and $q:S^{1}\to\mathbb{C}\setminus\{0\}$
+is a circle of radius $w$ centred at $v$. Its winding number is
+\begin{equation}
+  \nu = \frac{1}{2\pi i}\oint_{\mathrm{BZ}} dk\,\frac{d}{dk}\ln q(k)
+      = \begin{cases} 1, & w>v,\\ 0, & w<v. \end{cases}
+\end{equation}
+
+\section{From SSH to the two-band Chern insulator}
+\label{app:compare}
+In 2D, $(k_x,k_y)\in S^{1}\times S^{1}=\mathbb{T}^{2}$ and
+$H(\mathbf{k})=\mathbf{d}(\mathbf{k})\cdot\boldsymbol{\sigma}$,
+$E_\pm=\pm|\mathbf{d}|$. For the Qi--Wu--Zhang model [2] ($a=1$),
+\begin{equation}
+  \mathbf{d}(k_x,k_y) =
+  \begin{pmatrix} \sin k_x \\ \sin k_y \\ m + \cos k_x + \cos k_y \end{pmatrix},
+\end{equation}
+\begin{equation}
+  H = \begin{pmatrix}
+    d_z & \sin k_x - i\sin k_y \\
+    \sin k_x + i\sin k_y & -d_z
+  \end{pmatrix},
+\end{equation}
+with $d_z=m+\cos k_x+\cos k_y$,
+and $\hat{\mathbf{d}}=\mathbf{d}/|\mathbf{d}|:\mathbb{T}^{2}\to S^{2}$. The
+degree integral of Eq.~(\ref{eq:degree}) gives
+\begin{equation}
+  D = \begin{cases} -1, & 0<m<2,\\ +1, & -2<m<0,\\ \;\;\,0, & |m|>2,\end{cases}
+  \qquad C_{\text{lower}} = -D .
+\end{equation}
+\begin{table}[h]
+  \centering\footnotesize
+  \caption{SSH model versus two-band Chern insulator.}
+  \label{tab:ssh-chern}
+  \begin{tabular}{l|l|l}
+    & SSH (1D) & Chern insulator (2D) \\ \hline
+    Domain & $k\in S^{1}$ & $\mathbf{k}\in\mathbb{T}^{2}$ \\
+    Coefficients & $q=v+we^{ika}$ & $\mathbf{d}=(d_x,d_y,d_z)$ \\
+    Map & $\hat q:S^{1}\to S^{1}$ & $\hat{\mathbf{d}}:\mathbb{T}^{2}\to S^{2}$ \\
+    Gap closes & $q=0$ & $\mathbf{d}=0$ \\
+    Invariant & winding $\nu$ & Chern $C$
+  \end{tabular}
+\end{table}
+The torus is the domain of the mapping, not the surface traced out by the
+Hamiltonian coefficients.
+
+\section{Two-material sheet simulation}
+\label{app:sim}
+Material $A$ (mass $m_A$, rows $21$--$40$) and material $B$ (mass $m_B$,
+rows $1$--$20$) form one $80\times40$ QWZ sheet, periodic in $x$, open in
+$y$. One orbital of one site two rows inside $B$ is driven by
+\begin{equation}
+  i\frac{d\psi}{dt} = H\psi + \mathbf{s}\,e^{-(t-t_0)^{2}/2\tau^{2}}e^{-iE_0 t},
+\end{equation}
+with $E_0=0$, $\tau=4$, $t_0=12$; its bandwidth ($\sim1/\tau=0.25$) fits in
+the bulk gap. It is integrated with Crank--Nicolson ($\Delta t=0.1$),
+\begin{multline}
+  \left(\mathbb{1} + \tfrac{i\Delta t}{2}H\right)\psi_{n+1} \\
+  = \left(\mathbb{1} - \tfrac{i\Delta t}{2}H\right)\psi_{n}
+  - i\Delta t\,\mathbf{s}(t_{n+1/2}).
+\end{multline}
+Each material's Chern number comes from its bulk $H(\mathbf{k})$ on a
+$40\times40$ mesh (Fukui--Hatsugai--Suzuki [3]). Cases
+$(m_A,m_B)$: $(4,3)$, difference $0$; $(1,3)$, difference $1$; $(1,-1)$,
+difference $2$.
+
+\section{The gyrotropic permittivity}
+\label{app:eps}
+First we have a material permittivity tensor of
+\begin{equation}
+  \boldsymbol{\varepsilon}(\omega) =
+  \begin{pmatrix}
+    \varepsilon & i g & 0 \\
+    -i g & \varepsilon & 0 \\
+    0 & 0 & \varepsilon_{zz}
+  \end{pmatrix},
+  \qquad g \propto M_z ,
+  \label{eq:eps-tensor}
+\end{equation}
+where $\boldsymbol{\varepsilon}(\mathbf{r})$ is the result of a bound electron
+(Lorentz oscillator: resonance $\omega_0$, damping $\gamma$, density $N$)
+driven by $\mathbf{E}$ in a static $\mathbf{B}=B\hat{\mathbf{z}}$, time
+dependence $e^{-i\omega t}$:
+\begin{equation}
+  m\ddot{\mathbf{r}} = -m\omega_0^{2}\mathbf{r} - m\gamma\dot{\mathbf{r}}
+                       - e\left(\mathbf{E} + \dot{\mathbf{r}}\times\mathbf{B}\right).
+\end{equation}
+In circular components $r_{\pm}=x\pm iy$, $E_{\pm}=E_x\pm iE_y$,
+$(\dot{\mathbf{r}}\times\mathbf{B})_{\pm}=\mp\omega B\,r_{\pm}$, so
+\begin{equation}
+  r_{\pm} = \frac{-(e/m)\,E_{\pm}}{\omega_0^{2}-\omega^{2}-i\gamma\omega \mp \omega\omega_c},
+  \quad \omega_c = \frac{eB}{m}.
+\end{equation}
+With $\mathbf{P}=-Ne\mathbf{r}=\varepsilon_0(\boldsymbol{\varepsilon}-1)\mathbf{E}$,
+$\omega_p^{2}=Ne^{2}/(m\varepsilon_0)$ and
+$\Omega\equiv\omega_0^{2}-\omega^{2}-i\gamma\omega$, the circular eigenvalues
+$\varepsilon_\pm=\varepsilon\pm g$ are
+\begin{equation}
+  \varepsilon_{\pm} = 1 + \frac{\omega_p^{2}}{\Omega \mp \omega\omega_c},
+\end{equation}
+so
+\begin{align}
+  \varepsilon &= \frac{\varepsilon_{+}+\varepsilon_{-}}{2}
+              = 1 + \frac{\omega_p^{2}\,\Omega}{\Omega^{2}-\omega^{2}\omega_c^{2}}, \\
+  g &= \frac{\varepsilon_{+}-\varepsilon_{-}}{2}
+     = \frac{\omega_p^{2}\,\omega\,\omega_c}{\Omega^{2}-\omega^{2}\omega_c^{2}} .
+\end{align}
+Far from resonance ($\omega\omega_c\ll|\omega_0^{2}-\omega^{2}|$, $\gamma\to0$),
+\begin{equation}
+  g(\omega) \approx \frac{\omega_p^{2}\,\omega\,\omega_c}{\left(\omega_0^{2}-\omega^{2}\right)^{2}} .
+\end{equation}
+Since $g$ is odd in the field,
+$\boldsymbol{\varepsilon}^{T}(B)=\boldsymbol{\varepsilon}(-B)\neq\boldsymbol{\varepsilon}(B)$,
+breaking reciprocity and time reversal. The same $g$ sets the Faraday
+rotation per length, $\theta_F\approx\pi g/(\lambda\sqrt{\varepsilon})$.
+I derive this because later in the analysis I experimented with optimizing
+the drilled hole size, to see if I could find a minimum hole size, and used
+the frequency factors to determine at what diameter there could be skin noise
+introduced into the $\varepsilon(\mathbf{r})=1$ vacuum cell.
+
+
+\section*{References}
+\begin{enumerate}\small
+\item J.~K. Asb\'oth, L. Oroszl\'any, A. P\'alyi, \emph{A Short Course on Topological Insulators}, Lecture Notes in Physics 919 (Springer, 2016), ch.~1 and 6.
+\item X.-L. Qi, Y.-S. Wu, S.-C. Zhang, Phys.\ Rev.\ B \textbf{74}, 085308 (2006).
+\item T. Fukui, Y. Hatsugai, H. Suzuki, J.\ Phys.\ Soc.\ Jpn.\ \textbf{74}, 1674 (2005).
+\item J.~R. Munkres, \emph{Topology}, 2nd ed. (Prentice Hall, 2000).
+\item Z. Wang, Y. Chong, J.~D. Joannopoulos, M. Solja\v{c}i\'c, Nature \textbf{461}, 772 (2009).
+\end{enumerate}
+\end{document}
