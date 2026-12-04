@@ -1,0 +1,11 @@
+code/**/*.png
+code/**/*.gif
+code/**/*.mat
+code/**/*.csv
+!code/matlab/07_rate_eq/paper_fig3*.csv
+code/**/*.txt
+code/**/octave-workspace
+code/**/out/
+code/python/photonic/ring/nn_dataset/ring_dataset.npz
+code/python/photonic/ring/nn_dataset/meta.json
+__pycache__/
