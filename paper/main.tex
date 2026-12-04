@@ -991,46 +991,96 @@ check gave $0$ wrong out of $900$, with $2.2\%$ re-sends.
 \FloatBarrier
 \subsection{Impacts and Weaknesses}
 
-The conclusion is the paper is remarkable, save for the reference to the QHE.
-Since there is no quantized conductance, I think calling it a Chern insulator
-would be more powerful. The limits of my own simulations are that the Meep
-runs have no gain and use stand-ins where the paper does not give the unit
-cell, the Meep magnetization is about $10^{4}$ times real YIG, and in the
-decoder only $15$ of the $9992$ sentences can be sent, coupling between rings
-is neglected and the far fields are simply added. Also, the Chern numbers
-were calculated for the QWZ and Wang models, not for the exact Meep
-structures, so the Meep results support the topological interpretation but
-do not independently prove it.
+The question I kept coming back to throughout this paper was whether we had
+essentially constructed a clever waveguide. What distinguishes this system
+from a conventional waveguide is the topological protection against certain
+forms of backscattering. However, topological protection does not
+necessarily guarantee low optical losses, high lasing efficiency, immunity to
+material perturbations, easier fabrication, or better performance than
+conventional optical devices. My own Meep simulations illustrate this
+distinction: while the forward share of the transmitted light remains
+approximately $97$--$98\%$ under the perturbations considered, the total
+transmission decreases, from $0.874$ to $0.793$ when heated to $500$~K. In
+this sense, the directionality appears considerably more robust than the
+transmission efficiency.
+
+As for the possibility of transmitting information, my own experiment leaves
+me questioning its practicality. With four independently pumped rings, I was
+able to generate $2^4-1=15$ nonzero codes, but four conventional on/off
+channels give exactly the same $15$ nonzero codes, so the rings carry no
+more information than four ordinary channels. The proposed physical
+implementation would require optical pumping, specialized fabrication,
+spatially resolved detection, spectral measurements, and a trained neural
+network. Averaging seven shots improved the reliability of the decoder, but
+at the expense of transmission overhead. While I was able to demonstrate
+that this method of encoding information works in simulation, I was not able
+to establish any advantage in bandwidth, energy consumption, latency, or
+information density. At least in the way I designed it, I would consider it
+impractical without some additional advantage over conventional methods.
+
+Coming from solid-state physics, I also find the physical possibilities of
+electronic topological systems considerably more interesting. In electronic
+systems, topology can coexist with charge, spin, Coulomb interactions,
+superconductivity, magnetism, electronic correlations, and collective
+excitations. In the photonic system considered here, the topology is
+primarily being used to engineer the electromagnetic eigenmodes through the
+constitutive properties of the material. The magnetic field acts on the
+electromagnetic propagation indirectly, through the material response. This
+is not to say that photonic systems are fundamentally limited in this
+regard, particularly when considering nonlinear optics, exciton-polaritons,
+and strongly coupled light-matter systems, but these are not the mechanisms
+being exploited in this paper.
+
+The limitations of my own simulations are that the Meep runs have no gain
+and use stand-ins where the paper does not give the complete unit cell, the
+gyrotropy is considerably exaggerated relative to real YIG, and the Chern
+numbers of the exact Meep lattices were not independently established. In
+the communications experiment, coupling between the rings is neglected, and
+their far fields are simply added.
+
+As for future work, I think the more interesting question is under what
+conditions a topological photonic device outperforms a conventional device
+performing the same function. A comparison between a topological ring laser
+and a conventional ring laser of comparable dimensions, gain material, and
+emission wavelength would be particularly useful. Comparing their lasing
+thresholds, quality factors, fabrication tolerances, power efficiencies,
+backscattering, and mode stability would help establish whether the
+additional complexity of the topological device is justified.
 
 \subsection{Conclusion}
 
-% NEW: draft, rewrite in your voice. Every number below is already in the
-% sections above; nothing new is computed here.
-Looking back at what I found: first, the Chern difference is what makes the
-edge one-way. On the two-material sheet the pulse only travels along the
-interface when the Chern numbers differ, and in Meep the magnetized
-structure has a one-way band from $1562$ to $1584$~nm with $87\%$
-transmission and $98\%$ forward, which flips when $B$ flips and disappears
-with no magnetization. Second, the rate equations say the laser itself is
-ordinary and stable: in my model the threshold is about
-$0.81$~$\mu$W\,$\mu$m$^{-2}$, the eigenvalues meet at an exceptional point
-just above it, and past that it rings at 2 to 6~GHz but settles in under
-1~ns, well inside the 6~ns pulse, so single-mode lasing alone does not
-prove topology. Third, the edge transport is robust: acoustic strain and
-disorder change it by under $1\%$, heating to $500$~K only shifts the band,
-and the Wang crystal keeps $C=1$ except for one zone-boundary acoustic mode
-at large displacement. Fourth, about $15\%$ of the field amplitude crosses
-each air hole, which is the coupling that builds the bands, not a loss, and
-isolating the cells would need holes larger than the period. Last, using
-the rings for OAM communication works in simulation, $99\%$ per shot and
-$0$ wrong in $900$ after averaging $7$ shots, but only $15$ of the $9992$
-sentences can be addressed and the rings are treated as uncoupled, so it is
-a proof of concept, not a link.
+The paper is remarkable in its extension of the mathematics of the quantum
+Hall effect to photonic systems, though I would argue that describing the
+system as a photonic Chern insulator is more appropriate. What I find
+particularly interesting is the mathematics that allows us to construct
+these edge states, rather than necessarily the resulting optical device,
+which in many respects functions as a sophisticated directional waveguide.
 
-In conclusion, the paper is quite good outside of the title. I would like to
-have a more critical take, but I do not; the realm of photonic crystals seems
-maybe a little limited in terms of any eccentric properties beyond the edge
-states, but that is certainly a result of my lack of knowledge in photonics.
+My own simulations suggest that while the direction of propagation is
+relatively robust against perturbations, the transmission itself is not
+necessarily protected. Furthermore, although the communications experiment
+demonstrates that information can be encoded and recovered using the
+orbital angular momentum of light, it does not establish that this is a
+more practical or efficient means of transmitting information. At least in
+the implementation I designed, the additional complexity of the system makes
+its practical advantage questionable.
+
+Coming from physics, and more specifically a solid-state background, I find
+that electronic topological systems offer a particularly interesting range
+of possibilities because of the additional degrees of freedom associated
+with charge, spin, electronic interactions and collective phenomena. In the
+photonic system examined here, the topology is primarily being used to
+engineer the propagation of electromagnetic waves through the material
+response.
+
+Perhaps the more interesting direction for future work is not simply to
+find additional applications for these edge states, but to determine under
+what physical and engineering conditions their topological properties offer
+a substantial advantage over conventional optical systems. I should note
+that photonics is fairly new to me, and in that regard I am devastatingly
+naive, so I would imagine I am speaking foolishness because of my lack of
+understanding of the field. Nevertheless, this field is extremely
+interesting.
 
 \FloatBarrier
 \bibliographystyle{unsrt}
