@@ -30,7 +30,7 @@ Write-up on Bahari *et al.*, "Photonic quantum Hall effect and multiplexed light
 **MATLAB** (also runs in GNU Octave 8; tested in Octave). From `code/matlab/`:
 
 ```matlab
-run_all          % every MATLAB figure above, about 10 min
+run_all          % every MATLAB figure above, about 4 min in Octave
 run_all(true)    % plus the Chern numerical check and the L-L fit
 ```
 
