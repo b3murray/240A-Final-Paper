@@ -162,6 +162,66 @@ $40\times40$ mesh (Fukui--Hatsugai--Suzuki [3]). Cases
 $(m_A,m_B)$: $(4,3)$, difference $0$; $(1,3)$, difference $1$; $(1,-1)$,
 difference $2$.
 
+\section{Chern number of the QWZ model}
+\label{app:chern}
+For the lower band $|u_-(\mathbf{k})\rangle$ of
+$H(\mathbf{k})=\mathbf{d}(\mathbf{k})\cdot\boldsymbol{\sigma}$, with
+$\mathbf{d}=(\sin k_x,\sin k_y,u+\cos k_x+\cos k_y)$, the Berry connection
+and curvature are
+\begin{equation}
+  A_j = i\langle u_-|\partial_{k_j}u_-\rangle,\qquad
+  \Omega = \partial_{k_x}A_y-\partial_{k_y}A_x,\qquad
+  C=\frac{1}{2\pi}\int_{\mathrm{BZ}}\Omega\,d^2k .
+\end{equation}
+For a two-band Hamiltonian the curvature depends only on the direction
+$\hat{\mathbf d}=\mathbf d/|\mathbf d|$. In the convention of Asb\'oth
+\emph{et al.}~[1],
+\begin{equation}
+  \Omega_- = -\tfrac12\,\hat{\mathbf{d}}\cdot
+  \left(\partial_{k_x}\hat{\mathbf{d}}\times\partial_{k_y}\hat{\mathbf{d}}\right),
+  \qquad\text{so}\qquad C=-D ,
+\end{equation}
+with $D$ the degree of Eq.~\eqref{eq:degree}. The integrand
+$\hat{\mathbf d}\cdot(\partial_x\hat{\mathbf d}\times\partial_y\hat{\mathbf d})\,dk_xdk_y$
+is the oriented area element on the unit sphere, so the integral is $4\pi$
+times the number of times the torus covers the sphere, and $D$ is an integer.
+
+\paragraph{Counting the degree.} $D$ can be read off at a single point of the
+sphere, the north pole $\hat{\mathbf d}=\hat z$. Its preimages need
+$d_x=d_y=0$, so $\mathbf k\in\{(0,0),(0,\pi),(\pi,0),(\pi,\pi)\}$, where
+$d_z=u+2,\ u,\ u,\ u-2$. A point counts only if $d_z>0$, with weight
+$\operatorname{sign}\det\partial(d_x,d_y)/\partial(k_x,k_y)
+=\operatorname{sign}(\cos k_x\cos k_y)=+1,-1,-1,+1$. Hence
+\begin{center}
+\begin{tabular}{lccc}
+\hline
+range of $u$ & points with $d_z>0$ & $D$ & $C=-D$\\ \hline
+$u>2$ & all four & $0$ & $0$\\
+$0<u<2$ & $(0,0),(0,\pi),(\pi,0)$ & $-1$ & $+1$\\
+$-2<u<0$ & $(0,0)$ & $+1$ & $-1$\\
+$u<-2$ & none & $0$ & $0$\\ \hline
+\end{tabular}
+\end{center}
+$C$ can only change when one of the four $d_z$ values passes through zero,
+i.e.\ at $u=-2,0,2$, which is where $|\mathbf d|$ vanishes and the gap closes.
+
+\paragraph{Lattice method (Fukui--Hatsugai--Suzuki [3]).} On an
+$N\times N$ grid with spacing $\delta=2\pi/N$, define the link variables
+$U_j(\mathbf k)=\langle u_-(\mathbf k)|u_-(\mathbf k+\delta\hat{\mathbf e}_j)\rangle
+/|\langle u_-(\mathbf k)|u_-(\mathbf k+\delta\hat{\mathbf e}_j)\rangle|$
+and the plaquette phase
+\begin{equation}
+  F(\mathbf k)=\arg\!\left[U_x(\mathbf k)\,U_y(\mathbf k+\delta\hat{\mathbf e}_x)\,
+  U_x(\mathbf k+\delta\hat{\mathbf e}_y)^{-1}\,U_y(\mathbf k)^{-1}\right]
+  \in(-\pi,\pi],\qquad
+  C=\frac{1}{2\pi}\sum_{\mathbf k}F(\mathbf k).
+\end{equation}
+Each link appears in two neighbouring plaquettes with opposite orientation, so
+the sum of the unwrapped phases is zero and the sum of the $\arg$ values is
+$2\pi$ times an integer for any $N$. The phase of each eigenvector (gauge)
+cancels in every product. With $N=40$ this gives $C=0,\pm1$ exactly,
+matching the table (Fig.~\texttt{qwz\_chern.png}).
+
 \section{The gyrotropic permittivity}
 \label{app:eps}
 First we have a material permittivity tensor of
